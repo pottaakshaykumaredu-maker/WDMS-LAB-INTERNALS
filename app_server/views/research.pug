@@ -1,0 +1,14 @@
+extends layout
+block content
+  .container.my-5
+    h2.fw-bold.text-navy Research &amp; Innovation
+    p.text-muted Explore upcoming seminars and hackathons driving research excellence.
+    .row.g-3.mt-2
+      each ev in events
+        .col-md-6
+          .card.border-0.shadow-sm
+            .card-body
+              span.badge.bg-light.text-navy.border.mb-2= ev.category
+              h5.h6.fw-bold= ev.name
+              p.small.text-muted= ev.description
+              a.btn.btn-sm.btn-kl-primary(href=`/events/${ev.id}`) View Details

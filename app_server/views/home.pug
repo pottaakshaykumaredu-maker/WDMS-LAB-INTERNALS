@@ -1,0 +1,55 @@
+extends layout
+
+block content
+  section.hero-section.py-5.text-white
+    .container
+      .row.align-items-center.g-4
+        .col-lg-7
+          p.text-uppercase.small.fw-semibold.mb-2.text-warning KL University • Vaddeswaram
+          h2.display-6.fw-bold.mb-3 Welcome to the KL University KLConnect Academic Portal
+          p.lead.mb-4 A centralized platform for managing workshops, seminars, hackathons, guest lectures, and certification programmes across departments.
+          .d-flex.gap-2.flex-wrap
+            a.btn.btn-warning.fw-semibold(href='/events') Explore Events
+            a.btn.btn-outline-light(href='/calendar') Academic Calendar
+        .col-lg-5
+          .card.bg-white.bg-opacity-10.border-light.border-opacity-25.text-white
+            .card-body
+              h6.text-uppercase.small.text-warning.mb-3 Browse by Category
+              .d-flex.flex-wrap.gap-2
+                each cat in ['Technical Workshop', 'Hackathon', 'Seminar', 'Guest Lecture', 'Certification Programme']
+                  a.badge.bg-light.text-navy.text-decoration-none.p-2(href=`/events?category=${encodeURIComponent(cat)}`)= cat
+
+  section.container.my-5
+    .row.g-4
+      .col-lg-7
+        .d-flex.justify-content-between.align-items-center.mb-3
+          h3.h5.fw-bold.text-navy.mb-0 Upcoming Academic Events
+          a.small.text-decoration-none(href='/events') View All →
+        .vstack.gap-3
+          each ev in upcomingEvents
+            .card.shadow-sm.border-0
+              .card-body.d-flex.justify-content-between.align-items-center.flex-wrap.gap-2
+                div
+                  span.badge.bg-light.text-navy.border.me-2= ev.category
+                  if ev.status === 'Open'
+                    span.badge.bg-success Open
+                  else
+                    span.badge.bg-secondary Closed
+                  h5.h6.fw-bold.mt-2.mb-1= ev.name
+                  p.small.text-muted.mb-0 #{ev.date} • #{ev.venue} • #{ev.department}
+                a.btn.btn-sm.btn-outline-primary(href=`/events/${ev.id}`) View Details
+      .col-lg-5
+        .d-flex.justify-content-between.align-items-center.mb-3
+          h3.h5.fw-bold.text-navy.mb-0 Latest Announcements
+          a.small.text-decoration-none(href='/news') All Notices →
+        .list-group.shadow-sm
+          each ann in announcements
+            a.list-group-item.list-group-item-action(href=`/events/${ann.eventId}`)
+              .d-flex.justify-content-between.align-items-center.mb-1
+                small.text-muted= ann.date
+                if ann.status === 'Open'
+                  span.badge.bg-success.rounded-pill Open
+                else
+                  span.badge.bg-secondary.rounded-pill Closed
+              p.mb-1.fw-semibold.small= ann.title
+              small.text-muted= ann.deadlineText

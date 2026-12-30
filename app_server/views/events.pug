@@ -1,0 +1,32 @@
+extends layout
+
+block content
+  .container.my-5
+    .d-flex.justify-content-between.align-items-center.flex-wrap.gap-3.mb-4
+      div
+        h2.fw-bold.text-navy.mb-1 Academic Activities
+        p.text-muted.mb-0 Explore workshops, seminars, hackathons, guest lectures, and certification programmes.
+      if query || selectedCategory
+        a.btn.btn-sm.btn-outline-secondary(href='/events') Show all activities
+
+    .row.g-4
+      if events.length === 0
+        .col-12
+          .alert.alert-info No academic events matched your search. Try another keyword or view all activities.
+      else
+        each ev in events
+          .col-12.col-md-6.col-xl-4
+            .card.h-100.shadow-sm.border-0
+              .card-body.d-flex.flex-column
+                .d-flex.justify-content-between.align-items-center.mb-2
+                  span.badge.bg-light.text-navy.border= ev.category
+                  span.small.fw-bold.text-muted= ev.id
+                h5.card-title.fw-bold= ev.name
+                p.small.text-muted.mb-2 #{ev.department}
+                p.small.mb-3 #{ev.date} • #{ev.venue}
+                .mt-auto.d-flex.justify-content-between.align-items-center
+                  if ev.status === 'Open'
+                    span.badge.bg-success Registration Open
+                  else
+                    span.badge.bg-secondary Registration Closed
+                  a.btn.btn-sm.btn-kl-primary(href=`/events/${ev.id}`) View Details

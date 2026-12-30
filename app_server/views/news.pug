@@ -1,0 +1,11 @@
+extends layout
+block content
+  .container.my-5
+    h2.fw-bold.text-navy News &amp; Announcements
+    .list-group.shadow-sm.mt-3
+      each ann in announcements
+        a.list-group-item.list-group-item-action(href=`/events/${ann.eventId}`)
+          .d-flex.justify-content-between
+            h6.mb-1.fw-bold= ann.title
+            small.text-muted= ann.date
+          p.mb-0.small.text-muted= ann.deadlineText

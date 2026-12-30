@@ -1,0 +1,55 @@
+extends layout
+
+block content
+  .container.my-5
+    a.btn.btn-sm.btn-outline-secondary.mb-3(href='/events') ← Back to Academic Events
+    .card.shadow-sm.border-0
+      .card-header.bg-navy.text-white.d-flex.justify-content-between.align-items-center.flex-wrap.gap-2
+        h2.h4.mb-0= event.name
+        if event.status === 'Open'
+          span.badge.bg-success.fs-6 Registration Open
+        else
+          span.badge.bg-secondary.fs-6 Registration Closed
+      .card-body.p-4
+        p.lead= event.description
+        .table-responsive.mt-4
+          table.table.table-bordered.mb-0
+            tbody
+              tr
+                th.bg-light(style='width: 30%') Activity ID
+                td= event.id
+              tr
+                th.bg-light Category
+                td= event.category
+              tr
+                th.bg-light Organizing Department
+                td= event.department
+              tr
+                th.bg-light Date &amp; Time
+                td #{event.date} (#{event.time})
+              tr
+                th.bg-light Venue
+                td= event.venue
+              tr
+                th.bg-light Event Coordinator
+                td= event.coordinator
+              tr
+                th.bg-light Maximum Capacity
+                td #{event.capacity} students
+              tr
+                th.bg-light Registration Deadline
+                td= event.deadline
+              tr
+                th.bg-light Registration Status
+                td
+                  if event.status === 'Open'
+                    span.badge.bg-success Open
+                  else
+                    span.badge.bg-secondary Closed
+        .mt-4
+          if event.status === 'Open'
+            a.btn.btn-kl-primary.btn-lg(href=`/register/${event.id}`) Register for This Event
+          else
+            .alert.alert-warning.mb-0
+              strong Registration Closed:
+              |  Registration for this academic activity is no longer accepting submissions.

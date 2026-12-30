@@ -1,0 +1,25 @@
+extends layout
+block content
+  .container.my-5
+    h2.fw-bold.text-navy Academic Calendar
+    .table-responsive.mt-3
+      table.table.table-striped.table-bordered.shadow-sm
+        thead.bg-navy.text-white
+          tr
+            th Date
+            th Activity
+            th Category
+            th Status
+            th Action
+        tbody
+          each ev in events
+            tr
+              td= ev.date
+              td= ev.name
+              td= ev.category
+              td
+                if ev.status === 'Open'
+                  span.badge.bg-success Open
+                else
+                  span.badge.bg-secondary Closed
+              td: a.btn.btn-sm.btn-outline-primary(href=`/events/${ev.id}`) View Details

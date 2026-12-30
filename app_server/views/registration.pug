@@ -1,0 +1,89 @@
+extends layout
+
+block content
+  .container.my-5
+    h2.fw-bold.text-navy.mb-2 Student Registration
+    p.text-muted.mb-4 Use sample information only. Submitted registrations are stored in memory and displayed in the table below.
+
+    if errorMessage
+      .alert.alert-danger= errorMessage
+
+    if preview
+      .alert.alert-success.shadow-sm
+        h5.alert-heading Registration Preview Ready!
+        p.mb-1 #[strong Reg ID:] #{preview.id}
+        p.mb-1 #[strong Student Name:] #{preview.studentName}
+        p.mb-1 #[strong Hall-Ticket No.:] #{preview.hallTicket}
+        p.mb-1 #[strong Department:] #{preview.department}
+        p.mb-1 #[strong Email:] #{preview.email}
+        p.mb-0 #[strong Selected Activity:] #{preview.eventName} (#{preview.eventId})
+
+    if selectedEvent && selectedEvent.status !== 'Open'
+      .alert.alert-warning.shadow-sm
+        h5.alert-heading Registration Closed
+        p.mb-2 Registration for #[strong #{selectedEvent.name} (#{selectedEvent.id})] is currently closed.
+        a.btn.btn-sm.btn-outline-secondary(href='/events') Browse Open Activities
+    else
+      .card.shadow-sm.border-0
+        .card-body.p-4
+          form#regForm(action='/register', method='POST')
+            .row.g-3
+              .col-md-6
+                label.form-label(for='studentName') Student Name
+                input#studentName.form-control(type='text', name='studentName', required, placeholder='Sample Student')
+              .col-md-6
+                label.form-label(for='hallTicket') Hall-Ticket Number
+                input#hallTicket.form-control(type='text', name='hallTicket', required, placeholder='e.g., 2300030001')
+              .col-md-6
+                label.form-label(for='department') Department
+                select#department.form-select(name='department', required)
+                  option(value='') Select department
+                  option(value='Computer Science') Computer Science
+                  option(value='Artificial Intelligence') Artificial Intelligence
+                  option(value='AI & Data Science') AI &amp; Data Science
+                  option(value='Information Technology') Information Technology
+                  option(value='Electronics and Communication') Electronics and Communication
+              .col-md-6
+                label.form-label(for='email') Email Address
+                input#email.form-control(type='email', name='email', required, placeholder='student@kluniversity.in')
+              .col-12
+                label.form-label(for='eventId') Academic Activity
+                select#eventId.form-select(name='eventId', required)
+                  option(value='') Select an open academic activity
+                  each ev in events
+                    if ev.status === 'Open'
+                      option(value=ev.id, selected=(selectedEvent && selectedEvent.id === ev.id))= `${ev.name} (${ev.id})`
+            .mt-4.d-flex.gap-2
+              button.btn.btn-kl-primary(type='submit') Submit Registration Preview
+              button.btn.btn-outline-secondary(type='reset') Reset
+
+    hr.my-5
+
+    .d-flex.justify-content-between.align-items-center.mb-3
+      h3.h4.fw-bold.text-navy.mb-0 Registered Students
+      a.btn.btn-sm.btn-kl-primary(href='/register') + New Registration
+
+    if !registrations || registrations.length === 0
+      .alert.alert-info No students have registered yet.
+    else
+      .table-responsive
+        table.table.table-striped.table-bordered.shadow-sm
+          thead.bg-navy.text-white
+            tr
+              th Reg ID
+              th Student Name
+              th Hall-Ticket No.
+              th Department
+              th Email
+              th Event
+              th Registered At
+          tbody
+            each reg in registrations
+              tr
+                td= reg.id
+                td= reg.studentName
+                td= reg.hallTicket
+                td= reg.department
+                td= reg.email
+                td #{reg.eventName} (#{reg.eventId})
+                td= reg.registeredAt

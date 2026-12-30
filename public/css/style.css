@@ -1,0 +1,30 @@
+.bg-navy { background-color: #1b365d !important; }
+.text-navy { color: #1b365d !important; }
+.utility-bar { background-color: #0f2342; color: #e2e8f0; font-size: 0.8rem; }
+.utility-bar a { color: #e2e8f0; text-decoration: none; }
+.utility-bar a:hover { text-decoration: underline; }
+.logo-badge {
+  background-color: #1b365d;
+  color: #fff;
+  font-weight: 800;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-section {
+  background: linear-gradient(135deg, #1b365d 0%, #2c5e7a 100%);
+}
+.btn-kl-primary {
+  background-color: #1b365d;
+  color: #fff;
+  border: none;
+}
+.btn-kl-primary:hover {
+  background-color: #132847;
+  color: #fff;
+}
+.footer-link { color: #cbd5e1; text-decoration: none; }
+.footer-link:hover { color: #fff; text-decoration: underline; }

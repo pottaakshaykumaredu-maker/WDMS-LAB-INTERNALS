@@ -1,0 +1,26 @@
+nav.navbar.navbar-expand-lg.navbar-dark.bg-navy
+  .container
+    button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#mainNav', aria-controls='mainNav', aria-expanded='false', aria-label='Toggle navigation')
+      span.navbar-toggler-icon
+    #mainNav.collapse.navbar-collapse
+      ul.navbar-nav.me-auto.mb-2.mb-lg-0
+        li.nav-item
+          a.nav-link(class=activeNav === 'home' ? 'active' : '', href='/') Home
+        li.nav-item
+          a.nav-link(class=activeNav === 'about' ? 'active' : '', href='/about') About Us
+        li.nav-item
+          a.nav-link(class=activeNav === 'academics' ? 'active' : '', href='/academics') Academics
+        li.nav-item
+          a.nav-link(class=activeNav === 'research' ? 'active' : '', href='/research') Research
+        li.nav-item
+          a.nav-link(class=activeNav === 'campus-life' ? 'active' : '', href='/campus-life') Campus Life
+        li.nav-item.dropdown
+          a.nav-link.dropdown-toggle(class=activeNav === 'news' ? 'active' : '', href='#', role='button', data-bs-toggle='dropdown', aria-expanded='false') News &amp; Events
+          ul.dropdown-menu
+            li: a.dropdown-item(href='/events') Academic Events
+            li: a.dropdown-item(href='/calendar') Academic Calendar
+            li: a.dropdown-item(href='/news') Announcements
+        li.nav-item
+          a.nav-link(class=activeNav === 'student-services' ? 'active' : '', href='/student-services') Student Services
+        li.nav-item
+          a.nav-link(class=activeNav === 'contact' ? 'active' : '', href='/contact') Contact Us

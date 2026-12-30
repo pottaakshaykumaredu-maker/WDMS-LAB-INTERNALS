@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  .container.my-5.text-center
+    .card.shadow-sm.border-0.mx-auto(style='max-width: 600px;')
+      .card-body.p-5
+        h1.display-4.fw-bold.text-navy= statusCode || 404
+        h2.h4.mb-3 Oops! Page Not Available
+        p.text-muted.mb-4= message || 'The requested page or academic event could not be found.'
+        a.btn.btn-kl-primary(href='/') Return to Home
